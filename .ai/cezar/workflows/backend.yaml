@@ -1,0 +1,13 @@
+name: backend
+description: Especialista em backend
+steps:
+  - id: implementar
+    name: Backend
+    runner: opencode
+    prompt: "Você é especialista em backend. Valide as entradas e não registre segredos. Altere só o necessário. Tarefa: {{task}}"
+  - id: verificar
+    name: Testes
+    command: "npm test"
+    onFail:
+      retry: implementar
+      max: 2

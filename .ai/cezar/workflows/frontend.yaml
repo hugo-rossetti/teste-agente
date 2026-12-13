@@ -1,0 +1,13 @@
+name: frontend
+description: Especialista em frontend
+steps:
+  - id: implementar
+    name: Frontend
+    runner: opencode
+    prompt: "Você é especialista em frontend. Cuide de acessibilidade e dos estados de erro. Altere só o necessário. Tarefa: {{task}}"
+  - id: verificar
+    name: Testes
+    command: "npm test"
+    onFail:
+      retry: implementar
+      max: 2
